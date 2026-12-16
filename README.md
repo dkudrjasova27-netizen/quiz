@@ -23,3 +23,7 @@ Bez build iestatījumiem (Framework: Other).
 ## Punktu skaitīšana
 A Kontrolētāja, B Cīnītāja, C Vēlme izpatikt, D Neredzamā, E Perfekcioniste.
 Katra atbilde +1, 6. jautājums +1,5. Uzvar lielākais; vienādos punktos uzvar vēlākais (kā Tally).
+
+## English version
+`en/index.html` + `en/img/` = the same quiz in English, live at `/en` (e.g. https://quiz-two-sand.vercel.app/en).
+It sends leads to the same Google Sheet (result names are in English, plus `lang=EN`).

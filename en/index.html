@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Hidden Program Quiz</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Which hidden program is running your life? A quiz by Diana Kudryashova.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Raleway:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#000;--card:#0d0c0a;--line:#2a251d;--fg:#F3ECE1;--soft:#cfc6b8;--gold:#C9A46A;--gold2:#e2c48e;color-scheme:dark}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 17px/1.6 Raleway,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:560px;margin:0 auto;padding-block:20px 48px;min-height:100svh;display:flex;flex-direction:column}
+.screen{display:flex;flex-direction:column;flex:1;animation:in .45s ease}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+img{display:block;width:100%;height:auto;border-radius:14px}
+.pf{font-family:"Playfair Display",Georgia,serif;font-weight:400}
+.eb{font:700 12px/1.3 Raleway,Arial,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}
+.btn{appearance:none;border:0;border-radius:999px;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#000;font:700 16px/1 Raleway,Arial,sans-serif;letter-spacing:.06em;padding:20px 28px;width:100%;cursor:pointer;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 8px 30px rgba(201,164,106,.25);transition:transform .15s,opacity .2s}
+.btn2{background:transparent;color:var(--gold2);border:1.5px solid var(--gold);box-shadow:none}
+.btn:active{transform:scale(.98)}
+.btn[disabled]{opacity:.35;box-shadow:none;cursor:default}
+.ghost{background:none;border:0;color:var(--soft);font:500 15px Raleway,sans-serif;padding:12px 4px;cursor:pointer}
+.start-img{margin-top:4px;box-shadow:0 0 0 1px var(--line)}
+.start .btn{margin-top:22px}
+.meta{margin-top:14px;text-align:center;color:var(--soft);font-size:14px}
+/* questions */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+.bar{height:3px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:30px}
+.bar i{display:block;height:100%;background:var(--gold);transition:width .4s ease}
+.q{font-size:clamp(26px,7vw,34px);line-height:1.22;margin:0 0 26px;text-wrap:balance}
+.opts{display:flex;flex-direction:column;gap:12px}
+.opt{appearance:none;text-align:left;width:100%;background:var(--card);border:1px solid var(--line);border-radius:14px;color:var(--fg);font:500 16px/1.45 Raleway,sans-serif;padding:16px 16px;display:flex;gap:14px;align-items:flex-start;cursor:pointer;transition:border-color .2s,background .2s}
+.opt b{flex:none;width:28px;height:28px;border-radius:50%;border:1px solid var(--gold);color:var(--gold);display:grid;place-items:center;font:600 13px Raleway,sans-serif;margin-top:-1px}
+.opt.on{border-color:var(--gold);background:#1a1610}
+.opt.on b{background:var(--gold);color:#000}
+.nav{margin-top:auto;padding-top:26px;display:flex;align-items:center;gap:14px}
+.nav .btn{flex:1}
+/* contact */
+.lead{font-size:clamp(28px,7.5vw,36px);line-height:1.2;margin:26px 0 22px;text-wrap:balance}
+label{display:block;font:600 13px Raleway,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin:0 0 8px}
+.f{margin-bottom:18px}
+input[type=text],input[type=email],textarea{width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;color:var(--fg);font:500 17px Raleway,sans-serif;padding:16px;outline:none;transition:border-color .2s}
+input:focus,textarea:focus{border-color:var(--gold)}
+textarea{min-height:110px;resize:vertical;line-height:1.5}
+.hint{font:400 14px/1.4 Raleway,sans-serif;text-transform:none;letter-spacing:0;color:var(--soft);display:block;margin-top:4px}
+.ck{display:flex;gap:12px;align-items:flex-start;font:500 15px/1.45 Raleway,sans-serif;letter-spacing:0;text-transform:none;color:var(--fg);cursor:pointer;margin:6px 0 4px;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.ck input{flex:none;width:22px;height:22px;accent-color:var(--gold);margin:1px 0 0}
+.err{color:#e59a8a;font-size:14px;min-height:20px;margin:8px 0 0}
+/* result */
+.hello{font-size:clamp(30px,8vw,40px);line-height:1.15;margin:18px 0 6px}
+.hello span{color:var(--gold)}
+.sub{color:var(--soft);margin:0 0 20px}
+.res-img{box-shadow:0 0 0 1px var(--line)}
+.txt{margin-top:26px}
+.txt p{margin:0 0 18px}
+.box{border-left:2px solid var(--gold);padding:2px 0 2px 18px;margin:0 0 20px}
+.box h3{margin:0 0 6px;font:700 12px/1.3 Raleway,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+.box p{margin:0}
+.close{margin-top:10px;padding:24px 20px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,#14110c,#0a0907)}
+.close p{margin:0 0 20px}
+.close strong{color:var(--gold2);font-weight:600}
+.foot{margin-top:34px;display:flex;align-items:center;justify-content:center;gap:14px;color:var(--gold);font:700 11px Arial,sans-serif;letter-spacing:.32em}
+.foot i{width:40px;height:1px;background:var(--gold)}
+@media (min-width:700px){.wrap{padding-top:40px}}
+</style>
+</head>
+<body>
+
+<div class="wrap" id="app"></div>
+
+<script>
+// Google Sheet: same Apps Script web app as the Latvian quiz (see README).
+const SHEET_URL = "https://script.google.com/macros/s/AKfycbzew3yjD0jhRbG6t_HJFzXrDTtSJ1UbJ9YWM2zIH10yNN6KOCaI3YAP_JZRVuCfiIvM/exec";
+const DM_LINK = "https://ig.me/m/dianakudrjasova";
+const FORM_LINK = "https://dkudryashova.com/high-caliber-woman-8509-page";
+const KEYS = ["A","B","C","D","E"];
+const Q = [
+ {q:"It’s Friday night after a long week. Where’s your mind?",o:["Already planning next week, because if I don’t, who will?","Still at my laptop. Rest can wait, the work needs to get done.","On someone else’s problems, even though I’m exhausted.","Scrolling Instagram, looking at other women’s lives and wondering why mine doesn’t look like that.","Going over everything I could have done better today."]},
+ {q:"Money mostly comes to you...",o:["When I do and manage everything myself.","When I work harder than everyone around me.","When I’ve given so much that I almost feel guilty taking it.","Slower than it should, because I don’t show what I’m really capable of.","Only once everything is done perfectly."]},
+ {q:"Someone offers to help you. What do you say?",o:["“It’s fine, I’ll do it myself,” because it’s faster and it’ll be done right.","Yes, but I feel like I haven’t earned it yet.","Thank you, and I’m already thinking about how to pay them back.","Nothing, because I’m scared they’ll see I’m not as strong as I look.","Yes, but first I tidy everything up so it doesn’t look like I’m struggling."]},
+ {q:"Your partner wants you to fully relax and receive... You...",o:["Can’t switch my head off.","Am too tired to truly enjoy it.","Make sure he feels good first.","Freeze up and feel shy in my body.","Think about how I look and whether I’m doing it right."]},
+ {q:"You’re thinking about raising your prices or asking for a raise. Your first thought is...",o:["“Only once everything is perfectly in place.”","“I need to prove myself more first.”","“Will they think I’m greedy?”","“Who am I to ask for that?”","“I need to improve my offer first, it’s not good enough yet.”"]},
+ {q:"Which sentence sounds most like the voice in your head?",w:1.5,o:["“If I relax, everything will fall apart.”","“Nothing in life comes for free.”","“Everyone else first, me later.”","“Don’t take up too much space.”","“It has to be perfect, or it’s better not to do it at all.”"]},
+ {q:"When it’s time to post on Instagram or show up on camera, you...",o:["Plan every word and every shot so it all comes out perfect.","Treat it as one more task on the to-do list.","Worry about how other people will take it.","Honestly, I’d rather stay behind the scenes.","Rewrite and reshoot until it’s perfect, or don’t post at all."]},
+ {q:"What do you secretly want most right now?",o:["To finally exhale and truly trust the process.","To earn more while working less.","To be cared for the way I care for everyone else.","To be seen, desired and chosen exactly as I am.","To finally let myself make mistakes and feel at peace."]}
+];
+const R = {
+ A:{n:"The Controller",d:"You’re the one everyone leans on. You run the business, the home and half of other people’s lives, and from the outside it looks like strength. But inside, your mind never switches off, because at some point you learned that the moment you relax, everything falls apart.",c:"rest, pleasure and your ability to receive. Money, love and help can’t come in when every space is already taken up by your control, so you keep carrying everything alone and wonder why it feels so heavy.",s:"this week, pick one thing you always do yourself and let someone else do it their way, without fixing it. Notice the panic that rises, breathe it out and tell yourself: “I’m safe even when I’m not in control.”"},
+ B:{n:"The Hustler",d:"You’re disciplined, driven and proud of how much you can carry. Rest feels like something you have to earn, and when money comes easily, you secretly don’t trust it. So you add one more project, one more late night, and your income still doesn’t grow as fast as your effort.",c:"your energy, your health and the soft, feminine life you truly want. Burnout isn’t the price of success. It’s the price of this program.",s:"collect evidence. Write down three moments when money, a client or an opportunity came to you without a fight. They’ve happened. Read them every morning for seven days and say: “Money can come to me easily.”"},
+ C:{n:"The Pleaser",d:"You sense what people need before they say a word, and you’re the first to help, the last to leave and the one who always says “yes”. Asking for what you want feels selfish, so you offer a discount before anyone asks and stay quiet about what hurts.",c:"your prices, your boundaries and your own desires. When you’re always the one giving, there’s nothing left in you to receive what someone else wants to give you.",s:"this week, say one honest “no” without explaining or apologising. Then ask for one thing you want, simply and directly, and let the other person decide."},
+ D:{n:"The Hidden One",d:"You know you’re capable of so much more, and you watch other women take the stage, the clients and the attention you dream of. You keep your opinions to yourself and stay out of sight, waiting until you feel ready, perfect or worthy enough to show up.",c:"visibility, money and admiration. The world can only choose the woman it sees, and right now you’re hiding the most magnetic parts of you.",s:"for the next seven days, share one thing you really think every day, on Instagram or in a conversation with your partner or a friend. Let people see you a little more each day."},
+ E:{n:"The Perfectionist",d:"You see every mistake before anyone else notices it, and your standard is always one step above where you are. You rewrite, double-check and improve, and even when people tell you it’s amazing, your mind finds what still isn’t good enough. At some point you learned that love and recognition can only be earned by being flawless.",c:"time, joy and opportunities. While you wait for it to be perfect, other women are already showing up, speaking, selling, posting and receiving, and you’re left feeling like you’re still not ready.",s:"this week, do one thing at 80% on purpose and put it out into the world without fixing it. Done and imperfect beats perfect and still in your head."}
+};
+
+const app = document.getElementById("app");
+const st = {i:0, a:Array(Q.length).fill(null), lead:{}};
+const h = (tag, attrs={}, ...kids) => { const e=document.createElement(tag); for(const k in attrs){ if(k==="on") for(const ev in attrs.on) e.addEventListener(ev,attrs.on[ev]); else if(k==="html") e.innerHTML=attrs[k]; else e.setAttribute(k,attrs[k]); } kids.flat().forEach(c=>e.append(c)); return e; };
+const show = el => { app.replaceChildren(el); window.scrollTo(0,0); };
+
+function start(){
+  show(h("div",{class:"screen start"},
+    h("img",{class:"start-img",src:"/en/img/start.jpg",alt:"Which hidden program is running your life?",width:1000,height:1125}),
+    h("button",{class:"btn",on:{click:()=>{st.i=0;question();}}},"Start the quiz →"),
+    h("div",{class:"meta"},"8 questions · about 3 minutes")
+  ));
+}
+
+function question(){
+  const item=Q[st.i], n=Q.length;
+  const next=h("button",{class:"btn",...(st.a[st.i]===null?{disabled:""}:{}),on:{click:go}},st.i===n-1?"Continue →":"Next →");
+  const opts=item.o.map((t,k)=>h("button",{class:"opt"+(st.a[st.i]===k?" on":""),type:"button",on:{click:e=>{
+    st.a[st.i]=k; opts.forEach(o=>o.classList.remove("on")); e.currentTarget.classList.add("on"); next.disabled=false;
+    clearTimeout(st.t); st.t=setTimeout(go,380);
+  }}},h("b",{},KEYS[k]),h("span",{},t)));
+  function go(){ clearTimeout(st.t); if(st.a[st.i]===null) return; if(st.i<n-1){st.i++;question();} else contact(); }
+  show(h("div",{class:"screen"},
+    h("div",{class:"top"},h("span",{class:"eb"},`Question ${st.i+1} / ${n}`)),
+    h("div",{class:"bar"},h("i",{style:`width:${(st.i)/n*100}%`})),
+    h("h1",{class:"q pf"},item.q),
+    h("div",{class:"opts"},opts),
+    h("div",{class:"nav"},
+      h("button",{class:"ghost",type:"button",on:{click:()=>{clearTimeout(st.t); if(st.i===0) start(); else {st.i--;question();}}}},"← Back"),
+      next)
+  ));
+}
+
+function score(){
+  const s={A:0,B:0,C:0,D:0,E:0};
+  st.a.forEach((k,i)=>{ s[KEYS[k]]+=Q[i].w||1; });
+  let best="A"; KEYS.forEach(k=>{ if(s[k]>=s[best]) best=k; }); // on a tie the later letter wins (same as the Latvian quiz)
+  return {s,best};
+}
+
+function contact(){
+  const L=st.lead;
+  const f=(id,lab,type,extra={})=>h("div",{class:"f"},h("label",{for:id},lab),h("input",{id,type,value:L[id]||"",...extra}));
+  const err=h("p",{class:"err",role:"alert"});
+  const sub=h("button",{class:"btn",type:"submit",disabled:""},"Show my result");
+  const form=h("form",{novalidate:"",style:"margin-top:26px",on:{submit:send}},
+    f("name","First name *","text",{autocomplete:"given-name",required:""}),
+    f("email","Email *","email",{autocomplete:"email",inputmode:"email",required:""}),
+    f("ig","Instagram @ *","text",{autocapitalize:"none",autocorrect:"off",placeholder:"@",required:""}),
+    h("label",{class:"ck"},h("input",{type:"checkbox",id:"ok",required:"",on:{change:e=>{sub.disabled=!e.target.checked;}}}),h("span",{},"I agree to receive emails from Diana Kudryashova and I can unsubscribe at any time *")),
+    err,
+    h("div",{class:"nav"},
+      h("button",{class:"ghost",type:"button",on:{click:()=>{st.i=Q.length-1;question();}}},"← Back"),
+      sub)
+  );
+  show(h("div",{class:"screen"},
+    h("div",{class:"bar",style:"margin-bottom:22px"},h("i",{style:"width:100%"})),
+    h("img",{src:"/en/img/ready.jpg",alt:"Your result is ready",width:1000,height:400}),
+    form));
+  function send(e){
+    e.preventDefault();
+    const v=id=>form.querySelector("#"+id).value.trim();
+    Object.assign(L,{name:v("name"),email:v("email"),ig:v("ig")});
+    if(!L.name) return err.textContent="Please enter your name.";
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(L.email)) return err.textContent="Please check your email address.";
+    if(!L.ig.replace("@","")) return err.textContent="Please enter your Instagram.";
+    if(!form.querySelector("#ok").checked) return err.textContent="Please tick the consent box.";
+    const {s,best}=score();
+    if(SHEET_URL){
+      const body=new URLSearchParams({name:L.name,email:L.email,instagram:L.ig,answer:"",result:R[best].n,lang:"EN",
+        answers:st.a.map(k=>KEYS[k]).join(""),scores:KEYS.map(k=>k+":"+s[k]).join(" ")});
+      try{ fetch(SHEET_URL,{method:"POST",mode:"no-cors",body}).catch(()=>{}); }catch(_){}
+    }
+    result(best);
+  }
+}
+
+function result(k){
+  const r=R[k];
+  const name=h("span",{});name.textContent=st.lead.name;
+  show(h("div",{class:"screen"},
+    h("p",{class:"eb",style:"margin:6px 0 0"},"Your result"),
+    h("h1",{class:"hello pf"},"Hi, ",name,"!"),
+    h("p",{class:"sub"},"This is the program running your life the most right now:"),
+    h("img",{class:"res-img",src:`/en/img/${k}.jpg`,alt:r.n,width:1000,height:942}),
+    h("div",{class:"txt"},
+      h("p",{},r.d),
+      h("div",{class:"box"},h("h3",{},"What it's costing you"),h("p",{},cap(r.c))),
+      h("div",{class:"box"},h("h3",{},"Your first step"),h("p",{},cap(r.s))),
+      h("div",{class:"close"},
+        h("p",{},"Knowing your program is only the beginning. It doesn’t change just because you understand it and know where it comes from."),
+        h("p",{html:"It changes when you start building, today, the identity that doesn’t run on it anymore. That’s exactly what we do inside <strong>High Caliber Woman</strong>, my 4-week program starting on 10 January."}),
+        h("p",{},"To apply, fill in the application form:"),
+        h("a",{class:"btn",href:FORM_LINK,target:"_blank",rel:"noopener"},"Apply now →")
+      )
+    ),
+    h("div",{class:"foot"},h("i"),"DIANA KUDRYASHOVA",h("i"))
+  ));
+}
+const cap=t=>t.charAt(0).toUpperCase()+t.slice(1);
+
+start();
+</script>
+</body>
+</html>
