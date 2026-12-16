@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>The Hidden Program Quiz</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Which hidden program is running your life? A quiz by Diana Kudryashova.">
+<meta name="description" content="Which hidden program is running your life? A quiz by Diana Key.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Raleway:wght@400;500;600;700&display=swap">
@@ -145,7 +145,7 @@ function contact(){
     f("name","First name *","text",{autocomplete:"given-name",required:""}),
     f("email","Email *","email",{autocomplete:"email",inputmode:"email",required:""}),
     f("ig","Instagram @ *","text",{autocapitalize:"none",autocorrect:"off",placeholder:"@",required:""}),
-    h("label",{class:"ck"},h("input",{type:"checkbox",id:"ok",required:"",on:{change:e=>{sub.disabled=!e.target.checked;}}}),h("span",{},"I agree to receive emails from Diana Kudryashova and I can unsubscribe at any time *")),
+    h("label",{class:"ck"},h("input",{type:"checkbox",id:"ok",required:"",on:{change:e=>{sub.disabled=!e.target.checked;}}}),h("span",{},"I agree to receive emails from Diana Key and I can unsubscribe at any time *")),
     err,
     h("div",{class:"nav"},
       h("button",{class:"ghost",type:"button",on:{click:()=>{st.i=Q.length-1;question();}}},"← Back"),
@@ -192,7 +192,7 @@ function result(k){
         h("a",{class:"btn",href:FORM_LINK,target:"_blank",rel:"noopener"},"Apply now →")
       )
     ),
-    h("div",{class:"foot"},h("i"),"DIANA KUDRYASHOVA",h("i"))
+    h("div",{class:"foot"},h("i"),"DIANA KEY",h("i"))
   ));
 }
 const cap=t=>t.charAt(0).toUpperCase()+t.slice(1);
