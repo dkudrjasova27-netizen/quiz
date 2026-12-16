@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="theme-color" content="#4a0410">
+<meta name="theme-color" content="#000000">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>The Hidden Program Quiz</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -11,10 +11,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Raleway:wght@400;500;600;700&display=swap">
 <style>
-:root{--bg:#4a0410;--card:rgba(20,0,4,.45);--line:rgba(201,164,106,.28);--fg:#F3ECE1;--soft:#cfc6b8;--gold:#C9A46A;--gold2:#e2c48e;color-scheme:dark}
+:root{--bg:#000;--card:rgba(0,0,0,.6);--line:rgba(201,164,106,.28);--fg:#F3ECE1;--soft:#cfc6b8;--gold:#C9A46A;--gold2:#e2c48e;color-scheme:dark}
 *{box-sizing:border-box}
 html{background:var(--bg)}
-body::before{content:"";position:fixed;inset:0;z-index:-1;background:#4a0410 url(/en/img/bg.jpg) center/cover no-repeat}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:#000 url(/en/img/bg.jpg?v=2) center/cover no-repeat}
 body{margin:0;background:transparent;color:var(--fg);font:400 17px/1.6 Raleway,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:560px;margin:0 auto;padding-block:20px 48px;min-height:100svh;display:flex;flex-direction:column}
 .screen{display:flex;flex-direction:column;flex:1;animation:in .45s ease}
@@ -38,7 +38,7 @@ img{display:block;width:100%;height:auto;border-radius:14px}
 .opts{display:flex;flex-direction:column;gap:12px}
 .opt{appearance:none;text-align:left;width:100%;background:var(--card);border:1px solid var(--line);border-radius:14px;color:var(--fg);font:500 16px/1.45 Raleway,sans-serif;padding:16px 16px;display:flex;gap:14px;align-items:flex-start;cursor:pointer;transition:border-color .2s,background .2s}
 .opt b{flex:none;width:28px;height:28px;border-radius:50%;border:1px solid var(--gold);color:var(--gold);display:grid;place-items:center;font:600 13px Raleway,sans-serif;margin-top:-1px}
-.opt.on{border-color:var(--gold);background:rgba(20,0,4,.7)}
+.opt.on{border-color:var(--gold);background:rgba(20,16,10,.85)}
 .opt.on b{background:var(--gold);color:#000}
 .nav{margin-top:auto;padding-top:26px;display:flex;align-items:center;gap:14px}
 .nav .btn{flex:1}
@@ -63,7 +63,7 @@ textarea{min-height:110px;resize:vertical;line-height:1.5}
 .box{border-left:2px solid var(--gold);padding:2px 0 2px 18px;margin:0 0 20px}
 .box h3{margin:0 0 6px;font:700 12px/1.3 Raleway,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
 .box p{margin:0}
-.close{margin-top:10px;padding:24px 20px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,rgba(20,0,4,.55),rgba(10,0,2,.75))}
+.close{margin-top:10px;padding:24px 20px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,rgba(20,17,12,.8),rgba(10,9,7,.88))}
 .close p{margin:0 0 20px}
 .close strong{color:var(--gold2);font-weight:600}
 .foot{margin-top:34px;display:flex;align-items:center;justify-content:center;gap:14px;color:var(--gold);font:700 11px Arial,sans-serif;letter-spacing:.32em}
