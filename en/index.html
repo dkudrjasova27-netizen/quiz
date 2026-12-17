@@ -117,7 +117,7 @@ function question(){
   const next=h("button",{class:"btn",...(st.a[st.i]===null?{disabled:""}:{}),on:{click:go}},st.i===n-1?"Continue →":"Next →");
   const opts=item.o.map((t,k)=>h("button",{class:"opt"+(st.a[st.i]===k?" on":""),type:"button",on:{click:e=>{
     st.a[st.i]=k; opts.forEach(o=>o.classList.remove("on")); e.currentTarget.classList.add("on"); next.disabled=false;
-    clearTimeout(st.t); st.t=setTimeout(go,380);
+    clearTimeout(st.t);
   }}},h("b",{},KEYS[k]),h("span",{},t)));
   function go(){ clearTimeout(st.t); if(st.a[st.i]===null) return; if(st.i<n-1){st.i++;question();} else contact(); }
   show(h("div",{class:"screen"},
